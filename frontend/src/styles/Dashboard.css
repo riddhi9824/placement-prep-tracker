@@ -201,3 +201,14 @@
         height: 300px;
     }
 }
+
+
+/* Placement Analytics Cards */
+
+.stats-grid .stat-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats-grid .stat-card:hover {
+    transform: translateY(-3px);
+}

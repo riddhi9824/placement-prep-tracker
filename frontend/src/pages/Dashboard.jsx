@@ -108,6 +108,18 @@ function Dashboard() {
         { stage: "Rejected", count: stats.rejected }
     ];
 
+    const selectionRate = stats.total > 0
+        ? Math.round((stats.selected / stats.total) * 100)
+        : 0;
+
+    const interviewRate = stats.total > 0
+        ? Math.round((stats.interview / stats.total) * 100)
+        : 0;
+
+    const rejectionRate = stats.total > 0
+        ? Math.round((stats.rejected / stats.total) * 100)
+        : 0;
+
     return (
         <div>
             <Navbar />
@@ -146,6 +158,21 @@ function Dashboard() {
                     <StatCard
                         title="Rejected"
                         value={stats.rejected}
+                    />
+
+                    <StatCard
+                        title="Selection Rate"
+                        value={`${selectionRate}%`}
+                    />
+
+                    <StatCard
+                        title="Interview Rate"
+                        value={`${interviewRate}%`}
+                    />
+
+                    <StatCard
+                        title="Rejection Rate"
+                        value={`${rejectionRate}%`}
                     />
 
                     <StatCard

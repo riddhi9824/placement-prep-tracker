@@ -86,16 +86,14 @@ placement-prep-tracker/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── .env
 │   └── server.js
 │
 ├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── styles/
-│   └── package.json
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       └── styles/
 │
 ├── .gitignore
 └── README.md

@@ -19,10 +19,15 @@ function Login(){
         });
 
         localStorage.setItem("token", response.data.token);
+        localStorage.setItem("user", JSON.stringify(response.data.user));
 
         alert("Login Successful!");
 
-        navigate("/dashboard");
+        if (response.data.user.role === "admin") {
+            navigate("/admin");
+        } else {
+            navigate("/dashboard");
+        }
     }catch(error){
         alert(error.response?.data?.message || "Login Failed");
     }
@@ -52,7 +57,7 @@ return(
             <br /><br />
 
             <button type="submit" className="auth-button">
-                Login
+                Login   
             </button>
         </form>
 

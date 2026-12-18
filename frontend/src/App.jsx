@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import AddApplication from "./pages/AddApplication";
 import Applications from "./pages/Applications";
 import DSA from "./pages/DSA";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App(){
   return (
@@ -17,7 +18,7 @@ function App(){
         <Route 
             path="/dashboard"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRole="student">
                 <Dashboard />
               </ProtectedRoute>
             } 
@@ -25,7 +26,7 @@ function App(){
         <Route 
             path="/add" 
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRole="student">
                 <AddApplication />
               </ProtectedRoute>
             }
@@ -33,7 +34,7 @@ function App(){
         <Route
             path="/applications"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRole="student">
                 <Applications />
               </ProtectedRoute>
             }
@@ -41,10 +42,18 @@ function App(){
         <Route 
             path="/dsa" 
             element={
-                <ProtectedRoute>
+                <ProtectedRoute allowedRole="student">
                   <DSA />
                 </ProtectedRoute>
             } 
+        />
+        <Route
+            path="/admin"
+            element={
+              <ProtectedRoute allowedRole="admin">
+                  <AdminDashboard />
+              </ProtectedRoute>
+            }
         />
       </Routes>
     </BrowserRouter>
